@@ -1,0 +1,25 @@
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+
+local player = Players.LocalPlayer
+
+if player.Name ~= "putragis_146" then return end
+
+local function check(message)
+	local text = string.lower((message:gsub("%s+", "")))
+	if text ~= "_" then return end
+
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end
+
+if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+	TextChatService.SendingMessage:Connect(function(msg)
+		check(msg.Text)
+	end)
+else
+	player.Chatted:Connect(check)
+end
